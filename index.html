@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f6">
+  <title>Tip Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="calculator" aria-labelledby="page-title">
+    <div class="theme-control">
+      <label for="theme-preference">Theme</label>
+      <select id="theme-preference" name="theme">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+
+    <header class="calculator__header">
+      <span class="calculator__icon" aria-hidden="true">$</span>
+      <p class="eyebrow">A little extra, made easy</p>
+      <h1 id="page-title">Tip calculator</h1>
+      <p class="intro">Split the bill? Start with your total and choose a tip.</p>
+    </header>
+
+    <form class="calculator__form" id="tip-form">
+      <label class="field-label" for="bill-amount">Bill amount</label>
+      <div class="amount-input">
+        <span aria-hidden="true">$</span>
+        <input
+          id="bill-amount"
+          name="bill"
+          type="number"
+          min="0"
+          step="any"
+          inputmode="decimal"
+          placeholder="0.00"
+          aria-describedby="bill-help"
+        >
+      </div>
+      <p class="field-help" id="bill-help">Enter the amount before tip.</p>
+
+      <fieldset class="tip-options">
+        <legend class="field-label">Choose a tip</legend>
+        <div class="tip-options__buttons">
+          <label class="tip-option">
+            <input type="radio" name="tip" value="10">
+            <span>10%</span>
+          </label>
+          <label class="tip-option">
+            <input type="radio" name="tip" value="15" checked>
+            <span>15%</span>
+          </label>
+          <label class="tip-option">
+            <input type="radio" name="tip" value="20">
+            <span>20%</span>
+          </label>
+        </div>
+      </fieldset>
+    </form>
+
+    <section class="results" aria-labelledby="results-title" aria-live="polite">
+      <h2 class="results__heading" id="results-title">Your total</h2>
+      <div class="result-row">
+        <span>Tip amount</span>
+        <output id="tip-result" for="bill-amount">$0.00</output>
+      </div>
+      <div class="result-row result-row--total">
+        <span>Total bill</span>
+        <output id="total-result" for="bill-amount">$0.00</output>
+      </div>
+    </section>
+
+    <p class="footnote">Tip is calculated on the bill amount.</p>
+  </main>
+</body>
+</html>
